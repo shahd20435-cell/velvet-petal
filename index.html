@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Velvet Petal — Baked with Love, Bloomed with Sugar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #FFF9F7;
+      --surface: #FCEEEF;
+      --card: #FFFFFF;
+      --ink: #2C1A1D;
+      --muted: #6F5559;
+      --rose: #C56372;
+      --rose-dark: #A64958;
+      --gold: #B87D4B;
+      --line: #EED8DC;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg);
+      color: var(--ink);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, .brand {
+      font-family: 'Cormorant Garamond', serif;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    em { font-style: italic; color: var(--rose); }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; border: none; cursor: pointer; }
+
+    .wrap {
+      width: min(1180px, 90%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(255, 249, 247, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+    }
+
+    .brand {
+      font-size: 1.95rem;
+      font-weight: 700;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 28px;
+      font-size: 0.94rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+
+    .nav-links a:hover { color: var(--rose); }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #fff;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn-dark:hover { background: var(--rose); transform: translateY(-1px); }
+
+    .btn-rose {
+      background: var(--rose);
+      color: #fff;
+      padding: 13px 26px;
+      border-radius: 999px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn-rose:hover { background: var(--rose-dark); transform: translateY(-1px); }
+
+    /* Hero */
+    .hero { padding: 56px 0 70px; }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .meta-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+      font-size: 0.84rem;
+      color: var(--muted);
+    }
+
+    .hero h1 {
+      font-size: clamp(3rem, 4.8vw, 4.6rem);
+      margin-bottom: 18px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 500px;
+      margin-bottom: 26px;
+      font-size: 1.02rem;
+    }
+
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+
+    .hero-photo {
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: 0 20px 44px rgba(44, 26, 29, 0.08);
+    }
+
+    .hero-photo img {
+      width: 100%;
+      height: 430px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.6s ease;
+    }
+
+    .hero-photo:hover img { transform: scale(1.04); }
+
+    /* Sections */
+    section { padding: 68px 0; }
+
+    .sec-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+    }
+
+    .eyebrow {
+      font-size: 0.76rem;
+      letter-spacing: 1.4px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      display: block;
+      margin-bottom: 6px;
+    }
+
+    .sec-top h2 { font-size: clamp(2.1rem, 3.5vw, 3.1rem); }
+    .sec-top p { color: var(--muted); max-width: 420px; font-size: 0.94rem; }
+
+    /* Menu Filter Tabs */
+    .filter-tabs {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+
+    .tab-btn {
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--muted);
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active, .tab-btn:hover {
+      background: var(--rose);
+      color: #fff;
+      border-color: var(--rose);
+    }
+
+    /* Cards */
+    .cards-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 22px;
+    }
+
+    .treat-card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .treat-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 36px rgba(44, 26, 29, 0.08);
+    }
+
+    .treat-img {
+      border-radius: 14px;
+      overflow: hidden;
+      height: 195px;
+      position: relative;
+    }
+
+    .treat-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.45s ease;
+    }
+
+    .treat-card:hover .treat-img img { transform: scale(1.06); }
+
+    .cat-tag {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.92);
+      color: var(--rose-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .treat-card h3 { font-size: 1.5rem; margin: 14px 0 6px; }
+    .treat-card p { font-size: 0.87rem; color: var(--muted); margin-bottom: 14px; }
+
+    .treat-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px dashed var(--line);
+    }
+
+    /* Booking Section */
+    .booking-wrap {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 28px;
+      padding: 40px;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full { grid-column: 1 / -1; }
+
+    .field label {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .field input, .field select, .field textarea {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+      outline: none;
+    }
+
+    .field input:focus, .field select:focus, .field textarea:focus {
+      border-color: var(--rose);
+    }
+
+    .booking-status {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 14px 30px rgba(44, 26, 29, 0.05);
+    }
+
+    .status-badge {
+      display: inline-block;
+      background: #FDE8EC;
+      color: var(--rose-dark);
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    .saved-list {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .saved-item {
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px 14px;
+      background: var(--bg);
+      font-size: 0.86rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .wa-link {
+      display: inline-block;
+      margin-top: 12px;
+      background: #25D366;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 36px 0;
+      margin-top: 40px;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    @media (max-width: 1000px) {
+      .hero-grid, .cards-4, .booking-wrap {
+        grid-template-columns: 1fr 1fr;
+      }
+      .booking-wrap { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .cards-4, .form-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="wrap nav">
+      <a href="#" class="brand">Velvet Petal</a>
+      <nav class="nav-links">
+        <a href="#menu">Menu</a>
+        <a href="#booking">Reserve Order</a>
+      </nav>
+      <a href="#booking" class="btn-dark">Reservations (<span id="bagCount">0</span>)</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <div class="meta-row">
+            <span>4.9 ★ from 2,400+ happy bites</span>
+            <span>·</span>
+            <span>Fresh from the oven every dawn</span>
+          </div>
+          <h1>Baked with <em>love,</em> bloomed with <em>sugar</em></h1>
+          <p>Dreamy handmade cakes, donuts, cupcakes, and gift boxes finished with real butter, vanilla, and a touch of floral elegance.</p>
+          <div class="hero-actions">
+            <a href="#menu" class="btn-rose">Explore Menu</a>
+            <a href="#booking" class="btn-dark">Reserve an Order</a>
+          </div>
+        </div>
+
+        <div class="hero-photo">
+          <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=1000&q=80" alt="Strawberry Cake" />
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Menu Section -->
+    <section id="menu">
+      <div class="wrap">
+        <div class="sec-top">
+          <div>
+            <span class="eyebrow">The Menu</span>
+            <h2>Freshly baked <em>treats</em></h2>
+          </div>
+          <p>Filter by category or click Select to add any item directly to your reservation.</p>
+        </div>
+
+        <div class="filter-tabs" id="filterTabs">
+          <button class="tab-btn active" data-cat="All">All</button>
+          <button class="tab-btn" data-cat="Cakes">Cakes</button>
+          <button class="tab-btn" data-cat="Donuts">Donuts</button>
+          <button class="tab-btn" data-cat="Cupcakes">Cupcakes</button>
+          <button class="tab-btn" data-cat="Gift Boxes">Gift Boxes</button>
+        </div>
+
+        <div class="cards-4" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <!-- Booking / Reservation Section -->
+    <section id="booking">
+      <div class="wrap">
+        <div class="booking-wrap">
+          <div>
+            <span class="eyebrow">Pre-Order &amp; Events</span>
+            <h2 style="font-size:2.6rem;">Reserve your <em>sweet</em> moment</h2>
+            <p style="color:var(--muted); font-size:0.94rem; margin-top:6px;">Choose your treat, pickup date, and occasion—your booking receipt appears immediately.</p>
+
+            <form class="form-grid" id="bookingForm">
+              <div class="field">
+                <label for="guestName">Full Name</label>
+                <input type="text" id="guestName" required placeholder="e.g. Shahd Ibrahim" />
+              </div>
+
+              <div class="field">
+                <label for="guestPhone">Phone Number</label>
+                <input type="tel" id="guestPhone" required placeholder="010XXXXXXXX" />
+              </div>
+
+              <div class="field">
+                <label for="treatChoice">Select Treat</label>
+                <select id="treatChoice"></select>
+              </div>
+
+              <div class="field">
+                <label for="pickupDate">Pickup Date</label>
+                <input type="date" id="pickupDate" required />
+              </div>
+
+              <div class="field full">
+                <label for="cakeNote">Message on Cake / Notes</label>
+                <textarea id="cakeNote" rows="2" placeholder="Happy Birthday, flavor preference, or ribbon color..."></textarea>
+              </div>
+
+              <div class="field full">
+                <button type="submit" class="btn-rose" style="width:100%;">Confirm Reservation</button>
+              </div>
+            </form>
+          </div>
+
+          <div class="booking-status">
+            <span class="status-badge" id="statusBadge">Instant Confirmation</span>
+            <h3 style="font-size:1.7rem; margin-bottom:8px;" id="receiptTitle">No active reservation yet</h3>
+            <p style="color:var(--muted); font-size:0.9rem;" id="receiptDetails">
+              Fill out the form to generate your reservation code and save it on this device.
+            </p>
+            <div id="waContainer"></div>
+
+            <div style="margin-top:22px; padding-top:16px; border-top:1px dashed var(--line);">
+              <strong style="font-size:0.86rem;">Saved Reservations on This Browser:</strong>
+              <div class="saved-list" id="savedList"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px;">
+      <strong>Velvet Petal · Baked with love, bloomed with sugar.</strong>
+      <span>© 2026 Velvet Petal</span>
+    </div>
+  </footer>
+
+  <script>
+    const menuData = [
+      {
+        name: 'Strawberry Blossom Cake',
+        category: 'Cakes',
+        desc: 'Tender vanilla sponge layers with wild strawberry jam and whipped cream.',
+        price: 46,
+        img: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        name: 'Red Velvet Romance',
+        category: 'Cakes',
+        desc: 'Velvety crimson crumb with tangy cream cheese frosting and ruby sugar.',
+        price: 48,
+        img: 'https://images.unsplash.com/photo-1586788680434-30d324b2d46f?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        name: 'Strawberry Bloom Donut',
+        category: 'Donuts',
+        desc: 'Pillowy brioche ring dipped in strawberry glaze and sugar sprinkles.',
+        price: 48,
+        img: 'https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        name: 'Chocolate Glaze Dream',
+        category: 'Donuts',
+        desc: 'Slow-proofed dough finished with mirror dark chocolate glaze and cocoa nibs.',
+        price: 39.5,
+        img: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        name: 'Rose Buttercream Cupcake',
+        category: 'Cupcakes',
+        desc: 'Soft vanilla cupcake topped with silky rose-tinted buttercream swirl.',
+        price: 58.5,
+        img: 'https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        name: 'Berry Swirl Cupcake',
+        category: 'Cupcakes',
+        desc: 'Light sponge filled with raspberry compote and whipped mascarpone.',
+        price: 50.5,
+        img: 'https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        name: 'Blush Tasting Gift Box',
+        category: 'Gift Boxes',
+        desc: 'Ribbon-tied box of six assorted donuts and cupcakes ready to gift.',
+        price: 28,
+        img: 'https://images.unsplash.com/photo-1558961363-fa8fdf82db35?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        name: 'Celebration Sweet Box',
+        category: 'Gift Boxes',
+        desc: 'Curated box of seasonal sweets with a handwritten note card.',
+        price: 34,
+        img: 'https://images.unsplash.com/photo-1563729784474-d77dbb933a9e?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    // Populate dropdown in booking form
+    const treatSelect = document.getElementById('treatChoice');
+    menuData.forEach((m) => {
+      const opt = document.createElement('option');
+      opt.value = `${m.name} ($${m.price.toFixed(2)})`;
+      opt.textContent = `${m.name} — $${m.price.toFixed(2)}`;
+      treatSelect.appendChild(opt);
+    });
+
+    const menuGrid = document.getElementById('menuGrid');
+
+    function renderMenu(category = 'All') {
+      const list = category === 'All'
+        ? menuData
+        : menuData.filter((item) => item.category === category);
+
+      menuGrid.innerHTML = list
+        .map(
+          (item) => `
+          <article class="treat-card">
+            <div>
+              <div class="treat-img">
+                <span class="cat-tag">${item.category}</span>
+                <img src="${item.img}" alt="${item.name}" />
+              </div>
+              <h3>${item.name}</h3>
+              <p>${item.desc}</p>
+            </div>
+            <div class="treat-foot">
+              <strong>$${item.price.toFixed(2)}</strong>
+              <button class="btn-dark" onclick="pickForBooking('${item.name} ($${item.price.toFixed(2)})')">Select</button>
+            </div>
+          </article>
+        `
+        )
+        .join('');
+    }
+
+    document.getElementById('filterTabs').addEventListener('click', (e) => {
+      if (!e.target.classList.contains('tab-btn')) return;
+      document.querySelectorAll('.tab-btn').forEach((b) => b.classList.remove('active'));
+      e.target.classList.add('active');
+      renderMenu(e.target.dataset.cat);
+    });
+
+    function pickForBooking(val) {
+      treatSelect.value = val;
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Frontend Booking System using localStorage + WhatsApp link
+    const STORAGE_KEY = 'velvet_petal_bookings';
+
+    function getBookings() {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    }
+
+    function saveBookings(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function deleteBooking(code) {
+      const updated = getBookings().filter((b) => b.code !== code);
+      saveBookings(updated);
+      renderSavedBookings();
+    }
+
+    function renderSavedBookings() {
+      const list = getBookings();
+      document.getElementById('bagCount').textContent = list.length;
+      const container = document.getElementById('savedList');
+
+      if (list.length === 0) {
+        container.innerHTML = '<span style="font-size:0.84rem; color:var(--muted);">No saved orders yet.</span>';
+        return;
+      }
+
+      container.innerHTML = list
+        .map(
+          (b) => `
+          <div class="saved-item">
+            <div>
+              <strong>${b.code} · ${b.treat}</strong>
+              <div style="color:var(--muted); font-size:0.78rem;">${b.name} · Pickup: ${b.date}</div>
+            </div>
+            <button onclick="deleteBooking('${b.code}')" style="background:none; color:var(--rose-dark); font-weight:700;" title="Cancel">✕</button>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    document.getElementById('bookingForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById('guestName').value.trim();
+      const phone = document.getElementById('guestPhone').value.trim();
+      const treat = document.getElementById('treatChoice').value;
+      const date = document.getElementById('pickupDate').value;
+      const note = document.getElementById('cakeNote').value.trim();
+      const code = 'VP-' + Math.floor(1000 + Math.random() * 9000);
+
+      const newBooking = { code, name, phone, treat, date, note };
+      const all = getBookings();
+      all.unshift(newBooking);
+      saveBookings(all);
+      renderSavedBookings();
+
+      document.getElementById('statusBadge').textContent = 'Confirmed · ' + code;
+      document.getElementById('receiptTitle').textContent = 'Thank you, ' + name + '!';
+      document.getElementById('receiptDetails').innerHTML = `
+        Your order for <strong>${treat}</strong> is scheduled for <strong>${date}</strong>.<br>
+        ${note ? 'Note: ' + note : ''}
+      `;
+
+      const waText = encodeURIComponent(
+        `New Velvet Petal Reservation (${code})\nName: ${name}\nPhone: ${phone}\nOrder: ${treat}\nPickup Date: ${date}\nNote: ${note || 'None'}`
+      );
+      document.getElementById('waContainer').innerHTML = `
+        <a class="wa-link" href="https://wa.me/201000000000?text=${waText}" target="_blank">
+          Send copy via WhatsApp
+        </a>
+      `;
+
+      e.target.reset();
+    });
+
+    renderMenu();
+    renderSavedBookings();
+  </script>
+</body>
+</html>
